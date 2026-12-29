@@ -1,172 +1,213 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Sparkles, Globe, PenTool, CheckCircle2, ArrowUpRight, FolderOpen } from 'lucide-react'
+import { ArrowUpRight, BookOpen, HeartPulse, WandSparkles } from 'lucide-react'
 import { projects } from '../data/portfolio'
 
-const FILTERS = ['All', 'GenAI', 'Localisation', 'DTP']
-
-const CATEGORY_CONFIG = {
-  GenAI:       { color: '#6366f1', bg: '#eef2ff', text: '#4338ca', bar: 'linear-gradient(to right, #6366f1, #818cf8)', Icon: Sparkles },
-  Localisation:{ color: 'var(--color-accent)', bg: 'var(--color-accent-bg)', text: 'var(--color-accent-text)', bar: 'linear-gradient(to right, var(--color-accent), #06b6d4)', Icon: Globe },
-  DTP:         { color: '#d97706', bg: '#fffbeb', text: '#92400e', bar: 'linear-gradient(to right, #f59e0b, #fbbf24)', Icon: PenTool },
+const filters = ['All', 'Full-Stack', 'AI & SaaS']
+const visuals = {
+  'school-erp-system': {
+    icon: BookOpen,
+    gradient: 'from-indigo-100 via-blue-50 to-sky-100',
+    accent: 'text-indigo-600',
+    label: 'School ERP',
+  },
+  'ai-health-coach': {
+    icon: HeartPulse,
+    gradient: 'from-emerald-100 via-teal-50 to-cyan-100',
+    accent: 'text-emerald-700',
+    label: 'AI health coach',
+  },
+  'ai-prompt-workflow': {
+    icon: WandSparkles,
+    gradient: 'from-violet-100 via-fuchsia-50 to-amber-100',
+    accent: 'text-violet-700',
+    label: 'Prompt workflow',
+  },
 }
 
-function ProjectCard({ project, index }) {
-  const cfg = CATEGORY_CONFIG[project.category] || CATEGORY_CONFIG.GenAI
+function Preview({ project }) {
+  const visual = visuals[project.slug] ?? visuals['ai-prompt-workflow']
+  const Icon = visual.icon
 
   return (
     <div
-      className="group flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-      style={{ background: 'var(--color-bg-card)', borderColor: 'var(--color-border)', boxShadow: '0 1px 4px var(--color-shadow)' }}
-      onMouseEnter={e => {
-        e.currentTarget.style.borderColor = cfg.color
-        e.currentTarget.style.boxShadow = `0 12px 36px color-mix(in srgb, ${cfg.color} 14%, transparent)`
-      }}
-      onMouseLeave={e => {
-        e.currentTarget.style.borderColor = 'var(--color-border)'
-        e.currentTarget.style.boxShadow = '0 1px 4px var(--color-shadow)'
-      }}
-      onClick={() => {}} // handled by Link wrapper
+      aria-hidden="true"
+      className={`relative h-48 overflow-hidden bg-gradient-to-br ${visual.gradient} p-4 sm:h-52 sm:p-5`}
     >
-      {/* Top accent bar */}
-      <div className="h-1 w-full" style={{ background: cfg.bar }} />
-
-      <div className="flex flex-col flex-1 p-6">
-
-        {/* Card top row */}
-        <div className="flex items-start justify-between gap-3 mb-4">
-          <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: cfg.bg, color: cfg.color }}>
-            <cfg.Icon size={18} />
-          </div>
-          <span
-            className="text-4xl font-black opacity-10 leading-none select-none"
-            style={{ color: cfg.color }}
-          >
-            {String(index + 1).padStart(2, '0')}
-          </span>
-        </div>
-
-        {/* Category badge */}
-        <span
-          className="self-start text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-2"
-          style={{ background: cfg.bg, color: cfg.color }}
-        >
-          {project.category}
+      <div className="absolute -right-10 -top-14 h-44 w-44 rounded-full border border-white/70 bg-white/25" />
+      <div className="absolute -bottom-28 -left-12 h-56 w-56 rounded-full border border-white/70 bg-white/25" />
+      <div className="relative flex items-center justify-between">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/80 bg-white/75 shadow-sm">
+          <Icon size={17} className={visual.accent} />
         </span>
+        <span className="rounded-full border border-white/80 bg-white/70 px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-wide text-slate-600">
+          {visual.label}
+        </span>
+      </div>
 
-        {/* Title + description */}
-        <h3 className="text-base font-bold mb-2 leading-snug" style={{ color: 'var(--color-text-primary)' }}>{project.title}</h3>
-        <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--color-text-secondary)' }}>{project.description}</p>
+      <div className="absolute inset-x-7 bottom-4 top-[3.65rem] rounded-xl border border-white/80 bg-white/65 p-3 shadow-[0_8px_24px_rgba(30,41,59,0.08)] backdrop-blur-sm transition duration-300 group-hover:-translate-y-1 sm:inset-x-9 sm:bottom-5 sm:top-[4rem] motion-reduce:transition-none">
+        <div className="flex items-center justify-between border-b border-slate-200/70 pb-2">
+          <div className="flex items-center gap-1.5">
+            <span className={`flex h-5 w-5 items-center justify-center rounded-md bg-white ${visual.accent}`}>
+              <Icon size={11} />
+            </span>
+            <span className="h-1.5 w-16 rounded-full bg-slate-300/80" />
+          </div>
+          <div className="flex gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+          </div>
+        </div>
 
-        {/* Achievement preview pills */}
-        <div className="flex flex-col gap-1.5 mb-5">
-          {project.achievements.slice(0, 2).map((a, i) => (
-            <div key={i} className="flex items-center gap-2 text-xs" style={{ color: 'var(--color-text-muted)' }}>
-              <CheckCircle2 size={11} style={{ color: cfg.color, flexShrink: 0 }} />
-              {a}
+        {project.slug === 'school-erp-system' && (
+          <div className="mt-2.5 grid grid-cols-[0.7fr_1.3fr] gap-2">
+            <div className="space-y-1.5 rounded-md bg-indigo-50/80 p-1.5">
+              <span className="block h-1.5 w-full rounded-full bg-indigo-200" />
+              <span className="block h-1.5 w-4/5 rounded-full bg-slate-200" />
+              <span className="block h-1.5 w-3/5 rounded-full bg-slate-200" />
             </div>
-          ))}
-        </div>
+            <div className="space-y-1.5 pt-0.5">
+              <span className="block h-2 w-3/5 rounded-full bg-slate-300/80" />
+              {[0, 1, 2].map(row => (
+                <span key={row} className="block h-3 rounded border border-slate-200/70 bg-white/75" />
+              ))}
+            </div>
+          </div>
+        )}
 
-        {/* Tools */}
-        <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
-          {project.tools.slice(0, 4).map(tool => (
-            <span key={tool} className="text-[11px] px-2 py-0.5 rounded border font-medium"
-              style={{ background: 'var(--color-tag-bg)', color: 'var(--color-tag-text)', borderColor: 'var(--color-tag-border)' }}>
-              {tool}
+        {project.slug === 'ai-health-coach' && (
+          <div className="mt-2.5 flex items-center gap-3">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[5px] border-emerald-100 bg-white text-emerald-600 shadow-inner">
+              <HeartPulse size={18} />
             </span>
-          ))}
-          {project.tools.length > 4 && (
-            <span className="text-[11px] px-2 py-0.5 rounded border font-medium"
-              style={{ background: 'var(--color-tag-bg)', color: 'var(--color-text-muted)', borderColor: 'var(--color-tag-border)' }}>
-              +{project.tools.length - 4} more
+            <div className="min-w-0 flex-1 space-y-2">
+              <span className="block h-2 w-3/4 rounded-full bg-slate-300/80" />
+              <span className="block h-1.5 w-full rounded-full bg-slate-200" />
+              <span className="block h-1.5 w-4/5 rounded-full bg-slate-200" />
+            </div>
+          </div>
+        )}
+
+        {project.slug === 'ai-prompt-workflow' && (
+          <div className="mt-2.5 grid grid-cols-[1fr_auto] items-center gap-3">
+            <div className="space-y-2">
+              <span className="block h-1.5 w-2/5 rounded-full bg-violet-300/80" />
+              <span className="block h-1.5 w-full rounded-full bg-slate-200" />
+              <span className="block h-1.5 w-4/5 rounded-full bg-slate-200" />
+            </div>
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-violet-100 bg-white/90 text-violet-500">
+              <WandSparkles size={16} />
             </span>
-          )}
-        </div>
-
-        {/* CTA */}
-        <Link
-          to={`/case-study/${project.slug}`}
-          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-xs font-bold border transition-all duration-200"
-          style={{ background: cfg.bg, color: cfg.color, borderColor: cfg.color + '40' }}
-          onClick={e => e.stopPropagation()}
-        >
-          <ArrowUpRight size={13} />
-          View Case Study
-        </Link>
-
+          </div>
+        )}
       </div>
     </div>
   )
 }
 
+function ProjectCard({ project }) {
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-[1.65rem] border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_rgba(15,23,42,0.045)] transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-[0_18px_42px_rgba(15,23,42,0.11)] motion-reduce:transition-none">
+      <Preview project={project} />
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-wide text-indigo-700">
+            {project.category}
+          </span>
+          <span className="text-[11px] font-medium text-slate-500">{project.role}</span>
+        </div>
+        <h3 className="mt-3 text-lg font-bold leading-snug tracking-tight text-slate-900">
+          {project.title}
+        </h3>
+        <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
+          {project.shortDescription}
+        </p>
+
+        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`${project.title} technologies`}>
+          {project.techStack.slice(0, 3).map(tech => (
+            <li
+              key={tech}
+              className="rounded-md bg-slate-100 px-2 py-1 font-mono text-[9px] text-slate-600"
+            >
+              {tech}
+            </li>
+          ))}
+          {project.techStack.length > 3 && (
+            <li className="rounded-md bg-slate-100 px-2 py-1 font-mono text-[9px] text-slate-500">
+              +{project.techStack.length - 3} more
+            </li>
+          )}
+        </ul>
+
+        <Link
+          to={`/case-study/${project.slug}`}
+          aria-label={`Read case study: ${project.title}`}
+          className="mt-5 flex min-h-11 items-center justify-between rounded-xl border border-slate-200/80 bg-white px-3.5 text-sm font-semibold text-slate-700 transition duration-200 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 motion-reduce:transition-none"
+        >
+          View case study
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-50 text-indigo-700 transition group-hover:translate-x-0.5 group-hover:bg-indigo-100 motion-reduce:transition-none">
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </span>
+        </Link>
+      </div>
+    </article>
+  )
+}
+
 export default function Projects() {
   const [active, setActive] = useState('All')
-
-  const filtered = active === 'All' ? projects : projects.filter(p => p.category === active)
+  const filtered = active === 'All' ? projects : projects.filter(project => project.category === active)
 
   return (
-    <section id="projects" className="py-20 sm:py-24" style={{ background: 'var(--color-bg-secondary)' }}>
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-
-        {/* Section heading */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+    <section id="projects" className="bg-slate-50 py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mb-8 flex flex-col gap-5 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] mb-2" style={{ color: 'var(--color-accent)' }}>
-              Selected Work
+            <p className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-indigo-600">
+              Selected work
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold" style={{ color: 'var(--color-text-primary)' }}>
-              Featured Projects
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Case Studies
             </h2>
-            <p className="text-sm mt-1.5" style={{ color: 'var(--color-text-muted)' }}>
-              Three case studies showing my work across GenAI, localisation, and product delivery
+            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
+              Product thinking and engineering, from a clear problem to a considered solution.
             </p>
           </div>
-          <div
-            className="flex items-center gap-3 px-4 py-2.5 rounded-xl border self-start sm:self-auto flex-shrink-0"
-            style={{ background: 'var(--color-bg-card)', borderColor: 'var(--color-border)' }}
-          >
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'var(--color-accent-bg)' }}>
-              <FolderOpen size={15} style={{ color: 'var(--color-accent)' }} />
+
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-start">
+            <div
+              className="flex w-fit flex-wrap gap-1 rounded-xl border border-slate-200/80 bg-white p-1 shadow-sm"
+              role="group"
+              aria-label="Filter case studies"
+            >
+              {filters.map(filter => (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={active === filter}
+                  onClick={() => setActive(filter)}
+                  className={`min-h-10 rounded-lg px-3 text-xs font-medium transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 motion-reduce:transition-none ${
+                    active === filter
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-indigo-700'
+                  }`}
+                >
+                  {filter}
+                </button>
+              ))}
             </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-widest font-semibold" style={{ color: 'var(--color-text-muted)' }}>Total Projects</p>
-              <p className="text-sm font-bold leading-tight" style={{ color: 'var(--color-text-primary)' }}>{projects.length} Case Studies</p>
-            </div>
+            <p className="text-xs text-slate-500" aria-live="polite">
+              {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
+            </p>
           </div>
         </div>
 
-        {/* Filter bar */}
-        <div className="flex flex-wrap gap-2 mb-8">
-          {FILTERS.map(f => {
-            const cfg = CATEGORY_CONFIG[f]
-            const isActive = active === f
-            return (
-              <button
-                key={f}
-                onClick={() => setActive(f)}
-                className="px-4 py-1.5 rounded-full text-sm font-semibold border transition-all duration-200"
-                style={isActive
-                  ? { background: cfg ? cfg.color : 'var(--color-accent)', borderColor: cfg ? cfg.color : 'var(--color-accent)', color: '#fff' }
-                  : { background: 'var(--color-bg-card)', borderColor: 'var(--color-border)', color: 'var(--color-text-secondary)' }
-                }
-              >
-                {f}
-                <span className="ml-1.5 text-xs opacity-60">
-                  {f === 'All' ? projects.length : projects.filter(p => p.category === f).length}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((project, i) => (
-            <ProjectCard key={i} project={project} index={projects.indexOf(project)} />
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map(project => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
-
       </div>
     </section>
   )

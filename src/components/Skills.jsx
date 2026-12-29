@@ -1,137 +1,102 @@
-import { Monitor, Server, PenTool, Sparkles, Globe, Layers } from 'lucide-react'
+import { Code2, Database, PenTool, Sparkles } from 'lucide-react'
 import { skills } from '../data/portfolio'
 
-const iconMap = {
-  monitor:   Monitor,
-  server:    Server,
-  'pen-tool': PenTool,
-  sparkles:  Sparkles,
-  globe:     Globe,
-  layers:    Layers,
-}
-
-const groupConfig = {
-  'Generative AI':        { color: '#6366f1', bg: '#eef2ff', border: '#c7d2fe' },
-  'Web Localisation':     { color: '#10b981', bg: '#ecfdf5', border: '#6ee7b7' },
-  'Localisation DTP':     { color: '#f59e0b', bg: '#fffbeb', border: '#fcd34d' },
-  'Frontend Development': { color: '#0891b2', bg: '#ecfeff', border: '#67e8f9' },
-  'Backend Development':  { color: '#8b5cf6', bg: '#f5f3ff', border: '#c4b5fd' },
-  'Design & Tools':       { color: '#ec4899', bg: '#fdf2f8', border: '#f9a8d4' },
-}
-
-const levelConfig = {
-  'Expert':             { color: '#16a34a', bg: '#dcfce7' },
-  'Proficient':         { color: '#0891b2', bg: '#ecfeff' },
-  'Learning & Building':{ color: '#7c3aed', bg: '#ede9fe' },
+const icons = {
+  Frontend: Code2,
+  'Backend & Databases': Database,
+  'AI & Workflow': Sparkles,
+  'Design & Tools': PenTool,
 }
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 sm:py-24" style={{ background: 'var(--color-bg-secondary)' }}>
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-
-        {/* Heading */}
-        <div className="mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] mb-1.5" style={{ color: 'var(--color-accent)' }}>
-            Technical Profile
+    <section
+      id="skills"
+      className="relative isolate overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-16 -z-10 h-80 w-80 rounded-full bg-sky-100/45 blur-3xl"
+      />
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mb-8 sm:mb-10">
+          <p className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-indigo-600">
+            Skills, strengths &amp; tools
           </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold" style={{ color: 'var(--color-text-primary)' }}>
-            Core Skills & GenAI Focus
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Skills &amp; Tools
           </h2>
-          <p className="text-sm mt-1.5" style={{ color: 'var(--color-text-muted)' }}>
-            A blend of product thinking, frontend execution, multilingual delivery, and emerging AI capabilities
+          <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
+            A closer look at my frontend foundation and the skills I use across product work.
           </p>
         </div>
 
-        {/* Skills grid — 3 cols on desktop, 2 on tablet, 1 on mobile */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skills.map(({ group, icon, level, items }) => {
-            const Icon = iconMap[icon] ?? Sparkles
-            const cfg  = groupConfig[group]  ?? { color: '#0891b2', bg: '#ecfeff', border: '#67e8f9' }
-            const lvl  = levelConfig[level]  ?? { color: '#0891b2', bg: '#ecfeff' }
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {skills.map(({ group, level, items }, index) => {
+            const Icon = icons[group] ?? Code2
+            const isCore = group === 'Frontend'
 
             return (
-              <div
+              <article
                 key={group}
-                className="flex flex-col gap-4 p-5 rounded-2xl border transition-all duration-200"
-                style={{ background: 'var(--color-bg-card)', borderColor: 'var(--color-border)' }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = cfg.color}
-                onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--color-border)'}
+                className={`group min-w-0 rounded-[1.6rem] p-5 transition duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:p-6 ${
+                  isCore
+                    ? 'border border-indigo-100 bg-gradient-to-br from-indigo-50/90 via-white to-sky-50/70 shadow-[0_12px_34px_rgba(79,70,229,0.07)] sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[minmax(190px,0.65fr)_minmax(0,1.35fr)] lg:items-center lg:gap-8'
+                    : 'border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_rgba(15,23,42,0.045)] hover:border-indigo-100 hover:shadow-[0_14px_34px_rgba(15,23,42,0.075)]'
+                }`}
               >
-                {/* Card header */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-3">
+                <div className="mb-5 flex items-center justify-between gap-3 lg:mb-0">
+                  <div className="flex min-w-0 items-center gap-3">
                     <span
-                      className="flex items-center justify-center w-10 h-10 rounded-xl flex-shrink-0"
-                      style={{ background: cfg.bg, color: cfg.color }}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                        isCore
+                          ? 'bg-indigo-100 text-indigo-700 group-hover:bg-indigo-200/80'
+                          : 'bg-slate-100 text-slate-600 group-hover:bg-indigo-50 group-hover:text-indigo-700'
+                      }`}
                     >
-                      <Icon size={18} strokeWidth={1.8} />
+                      <Icon size={19} aria-hidden="true" />
                     </span>
-                    <div>
-                      <h3 className="text-sm font-bold leading-tight" style={{ color: 'var(--color-text-primary)' }}>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
+                        {String(index + 1).padStart(2, '0')}
+                      </p>
+                      <h3 className="mt-0.5 text-sm font-bold text-slate-900 sm:text-base">
                         {group}
                       </h3>
-                      <span
-                        className="text-[10px] font-semibold px-2 py-0.5 rounded-full mt-1 inline-block"
-                        style={{ background: lvl.bg, color: lvl.color }}
-                      >
-                        {level}
-                      </span>
                     </div>
                   </div>
                   <span
-                    className="text-[11px] font-bold px-2 py-1 rounded-lg flex-shrink-0"
-                    style={{ background: cfg.bg, color: cfg.color }}
+                    className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-medium ${
+                      isCore
+                        ? 'bg-indigo-100/80 text-indigo-800'
+                        : 'bg-slate-100 text-slate-600'
+                    }`}
                   >
-                    {items.length}
+                    {level}
                   </span>
                 </div>
 
-                {/* Divider */}
-                <div className="w-full h-px" style={{ background: 'var(--color-border)' }} />
-
-                {/* Skill tags */}
-                <div className="flex flex-wrap gap-1.5">
-                  {items.map(skill => (
-                    <span
-                      key={skill}
-                      className="text-[11px] font-medium px-2.5 py-1 rounded-lg border"
-                      style={{
-                        background: 'var(--color-tag-bg)',
-                        color: 'var(--color-tag-text)',
-                        borderColor: 'var(--color-tag-border)',
-                      }}
+                <ul
+                  className="flex flex-wrap gap-2"
+                  aria-label={`${group} skills and tools`}
+                >
+                  {items.map(item => (
+                    <li
+                      key={item}
+                      className={`inline-flex min-h-9 items-center rounded-lg px-3 py-2 text-xs font-medium transition duration-200 hover:-translate-y-0.5 motion-reduce:transition-none ${
+                        isCore
+                          ? 'border border-indigo-100/80 bg-white/85 text-indigo-800 shadow-[0_1px_2px_rgba(79,70,229,0.04)] hover:border-indigo-200 hover:bg-white'
+                          : 'bg-slate-100/80 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'
+                      }`}
                     >
-                      {skill}
-                    </span>
+                      {item}
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </article>
             )
           })}
         </div>
-
-        {/* Bottom summary strip */}
-        <div
-          className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4"
-        >
-          {[
-            { label: 'AI & Automation', value: 'GenAI' },
-            { label: 'Skill Categories', value: skills.length },
-            { label: 'Expert Areas', value: skills.filter(s => s.level === 'Expert').length },
-            { label: 'Years Experience', value: '6+' },
-          ].map(({ label, value }) => (
-            <div
-              key={label}
-              className="flex flex-col items-center gap-1 py-4 px-3 rounded-xl border text-center"
-              style={{ background: 'var(--color-bg-card)', borderColor: 'var(--color-border)' }}
-            >
-              <span className="text-xl font-extrabold" style={{ color: 'var(--color-accent)' }}>{value}</span>
-              <span className="text-[11px] font-medium" style={{ color: 'var(--color-text-muted)' }}>{label}</span>
-            </div>
-          ))}
-        </div>
-
       </div>
     </section>
   )

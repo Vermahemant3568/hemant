@@ -1,114 +1,129 @@
-import { Brain, Code2, Globe, Layers } from 'lucide-react'
+import { Code2, Database, Layers3, Monitor } from 'lucide-react'
 
-const GROUPS = [
+const primaryTechnologies = ['React', 'Next.js', 'TypeScript', 'JavaScript']
+
+const supportingGroups = [
   {
-    icon: Brain,
-    label: 'Artificial Intelligence',
-    desc: 'Building practical AI solutions using modern LLMs and GenAI tools.',
-    color: '#6366f1',
-    colorBg: '#1e1b4b',
-    skills: ['GenAI', 'LLMs', 'AI Applications', 'Python', 'Prompt Engineering'],
+    name: 'Styling & frontend',
+    detail: 'Responsive interfaces',
+    icon: Monitor,
+    technologies: ['Tailwind CSS', 'HTML', 'CSS', 'Responsive Design'],
   },
   {
-    icon: Code2,
-    label: 'Web Development',
-    desc: 'Full-cycle web development from responsive UI to backend API integration.',
-    color: '#0891b2',
-    colorBg: '#0c2a3a',
-    skills: ['HTML5 / CSS3', 'Bootstrap', 'JavaScript', 'React', 'PHP', 'Laravel', 'MySQL', 'REST APIs'],
+    name: 'Backend knowledge',
+    detail: 'Supporting skills',
+    icon: Database,
+    technologies: ['Node.js', 'PHP', 'Laravel', 'MySQL', 'PostgreSQL', 'REST APIs'],
   },
   {
-    icon: Globe,
-    label: 'Web Localisation',
-    desc: 'End-to-end multilingual delivery for websites, apps, and digital content.',
-    color: '#10b981',
-    colorBg: '#052e16',
-    skills: ['Web Localisation', 'HTML/CSS Adjustments', 'Multilingual Delivery', 'Post-Localisation QA'],
-  },
-  {
-    icon: Layers,
-    label: 'Localisation DTP',
-    desc: 'Adapting documents, banners, and assets into multiple languages for global markets.',
-    color: '#f59e0b',
-    colorBg: '#1c1003',
-    skills: ['Multilingual DTP', 'Adobe InDesign', 'Banners & Images', 'Document Localisation', 'Adobe Photoshop'],
+    name: 'Design & dev tools',
+    detail: 'Product workflow',
+    icon: Layers3,
+    technologies: ['Figma', 'Git', 'Vite', 'Chrome DevTools'],
   },
 ]
 
 export default function TechMarquee() {
   return (
-    <section style={{ background: '#0a0f1e', borderTop: '1px solid #1e293b', borderBottom: '1px solid #1e293b' }}>
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
-
-        {/* Header */}
-        <div className="text-center mb-10">
-          <p className="text-[10px] font-bold uppercase tracking-[0.25em] mb-2" style={{ color: '#0891b2' }}>
-            What I Work With
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-            Core Expertise
-          </h2>
-          <p className="text-sm max-w-lg mx-auto" style={{ color: '#64748b' }}>
-            6+ years of hands-on experience across AI development, web engineering, localisation, and multilingual DTP production.
-          </p>
-        </div>
-
-        {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {GROUPS.map(({ icon: Icon, label, desc, color, colorBg, skills }) => (
-            <div
-              key={label}
-              className="flex flex-col gap-4 p-5 rounded-2xl border transition-all duration-200 cursor-default"
-              style={{ background: '#111827', borderColor: '#1e293b' }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = color
-                e.currentTarget.style.transform = 'translateY(-2px)'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = '#1e293b'
-                e.currentTarget.style.transform = 'translateY(0)'
-              }}
+    <section
+      aria-labelledby="toolkit-heading"
+      className="relative isolate overflow-hidden border-y border-slate-200/70 bg-gradient-to-b from-slate-50/90 to-white py-12 sm:py-14"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 -top-40 -z-10 h-80 w-80 rounded-full bg-indigo-100/70 blur-3xl"
+      />
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mb-7 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-indigo-600">
+              The tools behind the work
+            </p>
+            <h2
+              id="toolkit-heading"
+              className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
             >
-              {/* Icon + label */}
-              <div className="flex items-start gap-3">
-                <span
-                  className="flex items-center justify-center w-10 h-10 rounded-xl flex-shrink-0"
-                  style={{ background: colorBg, color }}
-                >
-                  <Icon size={18} strokeWidth={1.8} />
-                </span>
-                <div className="flex flex-col gap-0.5 pt-0.5">
-                  <span className="text-sm font-bold text-white leading-tight">{label}</span>
-                  <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded w-fit" style={{ background: colorBg, color }}>
-                    {skills.length} skills
-                  </span>
-                </div>
-              </div>
-
-              {/* Description */}
-              <p className="text-xs leading-relaxed" style={{ color: '#64748b' }}>
-                {desc}
-              </p>
-
-              {/* Divider */}
-              <div className="w-full h-px" style={{ background: '#1e293b' }} />
-
-              {/* Skill tags */}
-              <div className="flex flex-wrap gap-1.5">
-                {skills.map(skill => (
-                  <span
-                    key={skill}
-                    className="text-[11px] font-medium px-2.5 py-1 rounded-lg border"
-                    style={{ background: '#0f172a', color: '#94a3b8', borderColor: '#1e293b' }}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+              My Engineering Toolkit
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-6 text-slate-500">
+            Frontend first, with the tools to support thoughtful product work.
+          </p>
         </div>
 
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+          <article className="group relative isolate overflow-hidden rounded-[1.65rem] bg-gradient-to-br from-indigo-700 via-violet-700 to-indigo-950 p-5 text-white shadow-[0_18px_46px_rgba(79,70,229,0.18)] sm:p-6">
+            <div
+              aria-hidden="true"
+              className="absolute -right-16 -top-20 -z-10 h-56 w-56 rounded-full border border-white/10 bg-white/5 transition duration-500 group-hover:scale-110 motion-reduce:transition-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-28 -left-20 -z-10 h-64 w-64 rounded-full border border-white/10"
+            />
+            <div className="flex items-center justify-between gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white shadow-inner">
+                <Code2 size={19} aria-hidden="true" />
+              </span>
+              <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-indigo-50">
+                Primary stack
+              </span>
+            </div>
+            <h3 className="mt-5 text-lg font-semibold tracking-tight">Frontend core</h3>
+            <p className="mt-1 text-sm leading-5 text-indigo-100/80">
+              The technologies at the center of my work.
+            </p>
+            <ul
+              className="mt-5 grid grid-cols-2 gap-2"
+              aria-label="Primary frontend technologies"
+            >
+              {primaryTechnologies.map(technology => (
+                <li
+                  key={technology}
+                  className="flex min-h-11 items-center rounded-xl border border-white/15 bg-white/10 px-3 text-sm font-medium text-white shadow-sm backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:bg-white/15 motion-reduce:transition-none"
+                >
+                  {technology}
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <div className="divide-y divide-slate-200/80 rounded-[1.65rem] border border-slate-200/80 bg-white/75 px-4 shadow-[0_8px_28px_rgba(15,23,42,0.035)] sm:px-5">
+            {supportingGroups.map(group => {
+              const Icon = group.icon
+              return (
+                <section
+                  key={group.name}
+                  aria-label={group.name}
+                  className="flex flex-col gap-3 py-4 first:pt-4 last:pb-4 sm:flex-row sm:items-start sm:gap-4"
+                >
+                  <div className="flex shrink-0 items-center gap-2.5 sm:w-40">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                      <Icon size={16} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="text-xs font-semibold text-slate-800">{group.name}</h3>
+                      <p className="mt-0.5 text-[10px] text-slate-500">{group.detail}</p>
+                    </div>
+                  </div>
+                  <ul
+                    className="flex min-w-0 flex-wrap gap-1.5 sm:pt-0.5"
+                    aria-label={`${group.name} technologies`}
+                  >
+                    {group.technologies.map(technology => (
+                      <li
+                        key={technology}
+                        className="inline-flex min-h-8 items-center rounded-lg bg-slate-100/80 px-2.5 py-1.5 text-[11px] font-medium text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:bg-indigo-50 hover:text-indigo-700 motion-reduce:transition-none"
+                      >
+                        {technology}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            })}
+          </div>
+        </div>
       </div>
     </section>
   )

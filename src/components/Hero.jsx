@@ -1,287 +1,171 @@
-import { useState, useEffect } from 'react'
-import { GitFork, Link, Mail, Download, ArrowUpRight, MapPin, Briefcase, Star, TrendingUp, Users, Award } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowDownRight, ArrowUpRight, Check, Copy, MapPin, Sparkles } from 'lucide-react'
 import { personalInfo } from '../data/portfolio'
-import profileImg from '../assets/profile.jpeg'
-
-const socials = [
-  { icon: GitFork, href: 'https://github.com',                 label: 'GitHub' },
-  { icon: Link,    href: 'https://linkedin.com',               label: 'LinkedIn' },
-  { icon: Mail,    href: 'mailto:vermahemant3568@gmail.com',  label: 'Email' },
-]
-
-const ROLES = [
-  'GenAI Developer',
-  'Web Localisation Specialist',
-  'Localisation DTP Specialist',
-  'Frontend Developer',
-]
-
-const stats = [
-  { icon: TrendingUp, value: '6+',   label: 'Years Experience' },
-  { icon: Briefcase,  value: '50+',  label: 'Projects Delivered' },
-  { icon: Users,      value: '4',    label: 'Core Skill Areas' },
-  { icon: Award,      value: 'GenAI',label: 'Current Focus' },
-]
-
-function useTypewriter(words, typingSpeed = 75, deletingSpeed = 40, pauseMs = 1800) {
-  const [display,  setDisplay]  = useState('')
-  const [wordIdx,  setWordIdx]  = useState(0)
-  const [deleting, setDeleting] = useState(false)
-
-  useEffect(() => {
-    const current = words[wordIdx]
-    let t
-    if (!deleting && display === current) {
-      t = setTimeout(() => setDeleting(true), pauseMs)
-    } else if (deleting && display === '') {
-      setDeleting(false)
-      setWordIdx(i => (i + 1) % words.length)
-    } else {
-      t = setTimeout(() => {
-        setDisplay(prev => deleting ? prev.slice(0, -1) : current.slice(0, prev.length + 1))
-      }, deleting ? deletingSpeed : typingSpeed)
-    }
-    return () => clearTimeout(t)
-  }, [display, deleting, wordIdx, words, typingSpeed, deletingSpeed, pauseMs])
-
-  return display
-}
 
 export default function Hero() {
-  const typedRole = useTypewriter(ROLES)
+  const [copied, setCopied] = useState(false)
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch (error) {
+      console.error('Unable to copy email address to clipboard.', error)
+    }
+  }
 
   return (
     <section
-      id="about"
-      className="min-h-screen flex items-center pt-[68px]"
-      style={{ background: 'var(--color-bg-primary)' }}
+      id="home"
+      className="relative isolate w-full overflow-x-clip pb-14 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-16"
     >
-      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle,_rgba(148,163,184,0.32)_1px,_transparent_1px)] [background-size:26px_26px]"
+        style={{
+          maskImage: 'radial-gradient(ellipse 90% 82% at 50% 28%, #000 28%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 90% 82% at 50% 28%, #000 28%, transparent 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 top-12 -z-10 h-72 w-72 rounded-full bg-indigo-200/40 blur-3xl sm:top-16 sm:h-96 sm:w-96"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 bottom-0 -z-10 h-64 w-64 rounded-full bg-sky-100/70 blur-3xl"
+      />
 
-          {/* ════════════════════════════════
-              TEXT COLUMN — always first on mobile
-          ════════════════════════════════ */}
-          <div className="flex flex-col gap-6 order-1">
-
-            {/* Greeting + Name */}
-            <div className="flex flex-col gap-1.5">
-              <p
-                className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em]"
-                style={{ color: 'var(--color-accent)' }}
-              >
-                Hi, I'm
-              </p>
-              <h1
-                className="text-[2.6rem] sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.08] tracking-tight"
-                style={{ color: 'var(--color-text-primary)' }}
-              >
-                Hemant{' '}
-                <span style={{ color: 'var(--color-accent)' }}>Kumar</span>
-              </h1>
-
-              {/* Typewriter role */}
-              <div className="flex items-center gap-1 mt-1 h-7">
-                <span
-                  className="text-base sm:text-lg font-semibold"
-                  style={{ color: 'var(--color-text-secondary)' }}
-                >
-                  {typedRole}
-                </span>
-                <span
-                  className="inline-block w-[2px] h-5 rounded-full animate-pulse"
-                  style={{ background: 'var(--color-accent)' }}
-                />
-              </div>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] lg:gap-16">
+          <div className="min-w-0 w-full">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white/80 px-3 py-1.5 text-xs font-medium text-emerald-800 shadow-sm backdrop-blur">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
+                Available for opportunities
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+                <MapPin size={13} aria-hidden="true" />
+                Noida, India · Remote-ready
+              </span>
             </div>
 
-            {/* Location */}
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium w-fit" style={{ color: 'var(--color-text-muted)' }}>
-              <MapPin size={13} />
-              Noida · Remote-Ready
-            </div>
+            <h1 className="mt-6 max-w-3xl text-[2.65rem] font-bold leading-[1.08] tracking-[-0.045em] text-slate-950 sm:mt-7 sm:text-5xl lg:text-[3.55rem]">
+              I engineer modern web experiences with a{' '}
+              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-500 bg-clip-text text-transparent">
+                designer’s eye.
+              </span>
+            </h1>
 
-            {/* Divider */}
-            <div className="w-12 h-0.5 rounded-full" style={{ background: 'var(--color-accent)' }} />
-
-            {/* Bio */}
-            <p className="text-sm sm:text-base leading-[1.8]" style={{ color: 'var(--color-text-secondary)' }}>
-              I turn technical problem-solving into practical digital products. With{' '}
-              <span style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>6+ years</span>{' '}
-              of hands-on work in frontend engineering, multilingual localisation, and design operations, I’m now focused on building intelligent{' '}
-              <span style={{ color: 'var(--color-accent)', fontWeight: 600 }}>Generative AI</span>{' '}
-              experiences that are useful, scalable, and user-centered.
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              I’m Hemant Kumar, a Frontend Engineer with 4+ years of product delivery experience.
+              I work with React, Next.js, and TypeScript, bringing a UI/UX background to responsive,
+              user-friendly web applications.
             </p>
 
-            {/* CTA row */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all duration-200 hover:scale-[1.02] active:scale-95"
-                style={{
-                  background: 'var(--color-accent)',
-                  boxShadow: '0 4px 20px color-mix(in srgb, var(--color-accent) 35%, transparent)',
-                }}
-                onMouseEnter={e => e.currentTarget.style.background = 'var(--color-accent-hover)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'var(--color-accent)'}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(15,23,42,0.14)] transition duration-200 hover:-translate-y-0.5 hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 motion-reduce:transition-none"
               >
-                View My Work <ArrowUpRight size={15} strokeWidth={2.5} />
+                View My Projects <ArrowDownRight size={17} aria-hidden="true" />
               </a>
               <a
-                href="mailto:vermahemant3568@gmail.com?subject=Project%20Enquiry"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold border transition-all duration-200 hover:scale-[1.02] active:scale-95"
-                style={{
-                  borderColor: 'var(--color-border)',
-                  color: 'var(--color-text-primary)',
-                  background: 'var(--color-bg-card)',
-                }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--color-border-accent)'}
-                onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--color-border)'}
+                href="#contact"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300/80 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 motion-reduce:transition-none"
               >
-                <Mail size={15} /> Let's Talk
+                Contact Me <ArrowUpRight size={16} aria-hidden="true" />
               </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-live="polite"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-white/70 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 motion-reduce:transition-none"
+              >
+                {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                {copied ? 'Email copied' : 'Copy email'}
+              </button>
             </div>
 
-            {/* Social row */}
-            <div className="flex items-center gap-2.5 pt-1">
-              <span className="text-xs font-medium" style={{ color: 'var(--color-text-muted)' }}>
-                Connect —
-              </span>
-              {socials.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex items-center justify-center w-9 h-9 rounded-xl border transition-all duration-200 hover:scale-110"
-                  style={{
-                    borderColor: 'var(--color-border)',
-                    color: 'var(--color-text-secondary)',
-                    background: 'var(--color-bg-card)',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = 'var(--color-border-accent)'
-                    e.currentTarget.style.color = 'var(--color-accent)'
-                    e.currentTarget.style.background = 'var(--color-accent-bg)'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = 'var(--color-border)'
-                    e.currentTarget.style.color = 'var(--color-text-secondary)'
-                    e.currentTarget.style.background = 'var(--color-bg-card)'
-                  }}
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
+            <div className="mt-8 grid max-w-2xl grid-cols-2 gap-x-5 gap-y-4 border-t border-slate-200/80 pt-5 sm:mt-10 sm:grid-cols-4 sm:gap-5 sm:pt-6">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold tracking-tight text-slate-900 sm:text-base">4+ years</p>
+                <p className="mt-1 text-[11px] leading-4 text-slate-500 sm:text-xs">Experience</p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold tracking-tight text-slate-900 sm:text-base">React + Next.js</p>
+                <p className="mt-1 text-[11px] leading-4 text-slate-500 sm:text-xs">Frontend</p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold tracking-tight text-slate-900 sm:text-base">TypeScript</p>
+                <p className="mt-1 text-[11px] leading-4 text-slate-500 sm:text-xs">Typed JavaScript</p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold tracking-tight text-slate-900 sm:text-base">UI/UX</p>
+                <p className="mt-1 text-[11px] leading-4 text-slate-500 sm:text-xs">Design background</p>
+              </div>
             </div>
           </div>
 
-          {/* ════════════════════════════════
-              IMAGE COLUMN — second on mobile
-          ════════════════════════════════ */}
-          <div className="flex flex-col items-center gap-6 order-2">
-
-            {/* Profile image */}
-            <div className="relative flex items-center justify-center w-full">
-
-              {/* Soft background blob */}
+          <div className="mx-auto w-full max-w-[390px] lg:mx-0 lg:justify-self-end">
+            <div className="group/card relative">
               <div
-                className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full blur-3xl opacity-20"
-                style={{ background: 'var(--color-accent)' }}
+                aria-hidden="true"
+                className="absolute -inset-2.5 -rotate-3 rounded-[2rem] bg-gradient-to-br from-indigo-200/70 via-sky-100/60 to-violet-200/70"
               />
-
-              {/* Dashed orbit ring */}
-              <div
-                className="absolute w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] rounded-full"
-                style={{ border: '1.5px dashed var(--color-border-accent)', opacity: 0.5 }}
-              />
-
-              {/* Photo */}
-              <div
-                className="relative w-48 h-48 sm:w-60 sm:h-60 lg:w-64 lg:h-64 rounded-2xl overflow-hidden border-2"
-                style={{
-                  borderColor: 'var(--color-border)',
-                  boxShadow: '0 24px 64px var(--color-shadow)',
-                }}
-              >
-                <img
-                  src={profileImg}
-                  alt={personalInfo.name}
-                  className="w-full h-full object-cover object-top"
-                />
-                {/* Subtle gradient overlay at bottom */}
-                <div
-                  className="absolute bottom-0 inset-x-0 h-16"
-                  style={{ background: 'linear-gradient(to top, color-mix(in srgb, var(--color-accent) 15%, transparent), transparent)' }}
-                />
-              </div>
-
-              {/* Floating — Years badge */}
-              <div
-                className="absolute bottom-2 -right-2 sm:-right-4 flex flex-col items-center justify-center w-[72px] h-[72px] rounded-2xl border shadow-xl"
-                style={{
-                  background: 'var(--color-bg-card)',
-                  borderColor: 'var(--color-border)',
-                  boxShadow: '0 8px 32px var(--color-shadow)',
-                }}
-              >
-                <span className="text-xl font-extrabold leading-none" style={{ color: 'var(--color-accent)' }}>6+</span>
-                <span className="text-[9px] font-semibold text-center leading-tight mt-0.5" style={{ color: 'var(--color-text-muted)' }}>Years{'\n'}Exp</span>
-              </div>
-
-              {/* Floating — Projects badge */}
-              <div
-                className="absolute top-2 -left-2 sm:-left-4 flex items-center gap-1.5 px-3 py-2 rounded-xl border shadow-xl"
-                style={{
-                  background: 'var(--color-bg-card)',
-                  borderColor: 'var(--color-border)',
-                  boxShadow: '0 8px 32px var(--color-shadow)',
-                }}
-              >
-                <Star size={12} style={{ color: 'var(--color-accent)' }} fill="currentColor" />
-                <span className="text-xs font-bold" style={{ color: 'var(--color-text-primary)' }}>50+ Projects</span>
-              </div>
-            </div>
-
-            {/* Stats grid */}
-            <div className="grid grid-cols-2 gap-3 w-full max-w-xs sm:max-w-sm">
-              {stats.map(({ icon: Icon, value, label }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-3 px-4 py-3 rounded-xl border"
-                  style={{
-                    background: 'var(--color-bg-card)',
-                    borderColor: 'var(--color-border)',
-                  }}
-                >
-                  <span
-                    className="flex items-center justify-center w-8 h-8 rounded-lg flex-shrink-0"
-                    style={{ background: 'var(--color-accent-bg)', color: 'var(--color-accent)' }}
-                  >
-                    <Icon size={14} />
+              <article className="relative overflow-hidden rounded-[1.65rem] border border-white/80 bg-white p-2.5 shadow-[0_24px_70px_rgba(30,41,59,0.16)] transition duration-300 group-hover/card:-translate-y-1 group-hover/card:shadow-[0_28px_76px_rgba(30,41,59,0.19)] motion-reduce:transition-none">
+                <div className="relative flex aspect-[4/4.15] items-center justify-center overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-indigo-100 via-violet-50 to-sky-100">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-14 -top-20 h-60 w-60 rounded-full border border-white/70 bg-white/20"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full border border-white/70 bg-sky-200/20"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute h-52 w-52 rounded-full border border-white/70 sm:h-60 sm:w-60"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute h-40 w-40 rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-400 opacity-90 shadow-[0_20px_50px_rgba(79,70,229,0.28)] transition duration-500 group-hover/card:scale-105 motion-reduce:transition-none sm:h-48 sm:w-48"
+                  />
+                  <span className="relative -translate-x-1.5 -translate-y-1 font-mono text-7xl font-semibold tracking-[-0.11em] text-white drop-shadow-sm sm:text-8xl">
+                    HK
                   </span>
-                  <div className="flex flex-col leading-tight">
-                    <span className="text-base font-extrabold" style={{ color: 'var(--color-text-primary)' }}>{value}</span>
-                    <span className="text-[10px] font-medium leading-tight" style={{ color: 'var(--color-text-muted)' }}>{label}</span>
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/80 px-3 py-1.5 text-[11px] font-semibold text-emerald-800 shadow-sm backdrop-blur sm:left-5 sm:top-5">
+                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
+                    Available
+                  </span>
+                  <span className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white/70 text-indigo-700 shadow-sm backdrop-blur">
+                    <Sparkles size={18} aria-hidden="true" />
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/55 to-transparent px-5 pb-5 pt-14 text-white sm:px-6 sm:pb-6">
+                    <p className="text-xl font-semibold tracking-tight sm:text-2xl">{personalInfo.name}</p>
+                    <p className="mt-1 text-sm text-white/80">Frontend Engineer</p>
+                    <div className="mt-3 flex flex-wrap gap-2" aria-label="Primary technologies">
+                      {['React', 'Next.js', 'TypeScript'].map(area => (
+                        <span
+                          key={area}
+                          className="rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm"
+                        >
+                          {area}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              ))}
+                <div className="flex items-center justify-between gap-3 px-2.5 py-3">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <MapPin size={14} className="shrink-0 text-indigo-600" aria-hidden="true" />
+                    <span className="truncate text-xs font-medium text-slate-600">Noida, India</span>
+                  </div>
+                  <span className="shrink-0 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-400">Developer · HK</span>
+                </div>
+              </article>
             </div>
-
-            {/* Quote card */}
-            <div
-              className="w-full max-w-xs sm:max-w-sm px-5 py-4 rounded-2xl border"
-              style={{ background: 'var(--color-accent-bg)', borderColor: 'var(--color-border-accent)' }}
-            >
-              <p
-                className="text-xs sm:text-sm font-medium leading-relaxed text-center italic"
-                style={{ color: 'var(--color-accent-text)' }}
-              >
-                "Turning 6+ years of web & production experience into AI-powered solutions."
-              </p>
-            </div>
-
           </div>
         </div>
       </div>
