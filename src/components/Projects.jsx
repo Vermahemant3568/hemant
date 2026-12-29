@@ -1,16 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, BookOpen, HeartPulse, WandSparkles } from 'lucide-react'
+import { ArrowUpRight, HeartPulse, WandSparkles } from 'lucide-react'
 import { projects } from '../data/portfolio'
+import StoneflowImageSlot from './StoneflowImageSlot'
+import StoneflowMark from './StoneflowMark'
 
-const filters = ['All', 'Full-Stack', 'AI & SaaS']
+const filters = ['All', 'Offline-First ERP', 'AI & SaaS']
 const visuals = {
-  'school-erp-system': {
-    icon: BookOpen,
-    gradient: 'from-indigo-100 via-blue-50 to-sky-100',
-    accent: 'text-indigo-600',
-    label: 'School ERP',
-  },
   'ai-health-coach': {
     icon: HeartPulse,
     gradient: 'from-emerald-100 via-teal-50 to-cyan-100',
@@ -25,7 +21,40 @@ const visuals = {
   },
 }
 
+function StoneflowPreview() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-48 overflow-hidden bg-gradient-to-br from-slate-100 via-indigo-50 to-sky-100 p-4 sm:h-52 sm:p-5"
+    >
+      <div className="absolute -right-10 -top-14 h-44 w-44 rounded-full border border-white/70 bg-white/25" />
+      <div className="absolute -bottom-28 -left-12 h-56 w-56 rounded-full border border-white/70 bg-white/30" />
+      <div className="relative mx-auto flex h-full max-w-[330px] flex-col overflow-hidden rounded-xl border border-white/90 bg-white/80 shadow-[0_12px_30px_rgba(30,41,59,0.12)] backdrop-blur-sm">
+        <div className="flex h-8 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/80 px-2.5">
+          <span className="flex items-center gap-1.5 text-[9px] font-semibold tracking-tight text-slate-700">
+            <StoneflowMark className="h-4 w-4 text-indigo-600" />
+            stoneflow
+          </span>
+          <span aria-hidden="true" className="flex gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+          </span>
+        </div>
+        <StoneflowImageSlot
+          src="/images/stoneflow/weighbridge-hero.png"
+          label="Stoneflow weighbridge console"
+          className="relative m-2 min-h-0 flex-1 rounded-lg bg-slate-50"
+          imageClassName="object-cover"
+        />
+      </div>
+    </div>
+  )
+}
+
 function Preview({ project }) {
+  if (project.slug === 'stoneflow-erp') return <StoneflowPreview />
+
   const visual = visuals[project.slug] ?? visuals['ai-prompt-workflow']
   const Icon = visual.icon
 
@@ -59,22 +88,6 @@ function Preview({ project }) {
             <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
           </div>
         </div>
-
-        {project.slug === 'school-erp-system' && (
-          <div className="mt-2.5 grid grid-cols-[0.7fr_1.3fr] gap-2">
-            <div className="space-y-1.5 rounded-md bg-indigo-50/80 p-1.5">
-              <span className="block h-1.5 w-full rounded-full bg-indigo-200" />
-              <span className="block h-1.5 w-4/5 rounded-full bg-slate-200" />
-              <span className="block h-1.5 w-3/5 rounded-full bg-slate-200" />
-            </div>
-            <div className="space-y-1.5 pt-0.5">
-              <span className="block h-2 w-3/5 rounded-full bg-slate-300/80" />
-              {[0, 1, 2].map(row => (
-                <span key={row} className="block h-3 rounded border border-slate-200/70 bg-white/75" />
-              ))}
-            </div>
-          </div>
-        )}
 
         {project.slug === 'ai-health-coach' && (
           <div className="mt-2.5 flex items-center gap-3">
@@ -112,15 +125,25 @@ function ProjectCard({ project }) {
       <Preview project={project} />
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-wide text-indigo-700">
-            {project.category}
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-wide text-indigo-700">
+              {project.category}
+            </span>
+            {project.status && (
+              <span className="inline-flex rounded-full border border-emerald-200/80 bg-emerald-50 px-2.5 py-1 font-mono text-[9px] font-medium text-emerald-800">
+                {project.status}
+              </span>
+            )}
+          </div>
           <span className="text-[11px] font-medium text-slate-500">{project.role}</span>
         </div>
         <h3 className="mt-3 text-lg font-bold leading-snug tracking-tight text-slate-900">
           {project.title}
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
+        {project.subtitle && (
+          <p className="mt-1 text-xs font-medium leading-5 text-indigo-700">{project.subtitle}</p>
+        )}
+        <p className="mt-2 min-h-[4.5rem] flex-1 text-sm leading-6 text-slate-600 line-clamp-3">
           {project.shortDescription}
         </p>
 
@@ -145,7 +168,7 @@ function ProjectCard({ project }) {
           aria-label={`Read case study: ${project.title}`}
           className="mt-5 flex min-h-11 items-center justify-between rounded-xl border border-slate-200/80 bg-white px-3.5 text-sm font-semibold text-slate-700 transition duration-200 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 motion-reduce:transition-none"
         >
-          View case study
+          View Case Study
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-50 text-indigo-700 transition group-hover:translate-x-0.5 group-hover:bg-indigo-100 motion-reduce:transition-none">
             <ArrowUpRight size={15} aria-hidden="true" />
           </span>
